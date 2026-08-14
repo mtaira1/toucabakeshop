@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ベイクショップの商品お取り置き注文フォーム" />
+  <title>ご注文フォーム | Bake Shop</title>
+  <style>
+    :root {
+      --cream: #f8f3e9;
+      --paper: #fffdf8;
+      --ink: #2f2a24;
+      --muted: #766e64;
+      --accent: #9c4f36;
+      --accent-dark: #7d3e2b;
+      --line: #ded4c6;
+      --success: #3f6b4f;
+      --error: #a43f36;
+      --shadow: 0 18px 50px rgba(66, 50, 35, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(156, 79, 54, 0.10), transparent 34rem),
+        linear-gradient(135deg, #f4eadc 0%, var(--cream) 50%, #efe3d3 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic",
+        "Noto Sans JP", "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    .page {
+      width: min(100% - 32px, 760px);
+      margin: 48px auto;
+    }
+
+    .form-card {
+      overflow: hidden;
+      border: 1px solid rgba(118, 110, 100, 0.20);
+      border-radius: 28px;
+      background: rgba(255, 253, 248, 0.96);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 46px 48px 38px;
+      background:
+        linear-gradient(rgba(55, 38, 28, 0.16), rgba(55, 38, 28, 0.16)),
+        linear-gradient(135deg, #b86e4e, #8f4933);
+      color: white;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Yu Mincho", serif;
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      max-width: 520px;
+      margin: 18px 0 0;
+      font-size: 0.96rem;
+      opacity: 0.92;
+    }
+
+    form {
+      padding: 42px 48px 48px;
+    }
+
+    .required-note {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .required-note span,
+    .required {
+      color: var(--accent);
+    }
+
+    .field {
+      margin-bottom: 26px;
+    }
+
+    label,
+    legend {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 0.97rem;
+      font-weight: 700;
+    }
+
+    fieldset {
+      margin: 0 0 26px;
+      padding: 0;
+      border: 0;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 52px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+      padding: 12px 15px;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    input:hover,
+    select:hover {
+      border-color: #c7b8a5;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(156, 79, 54, 0.12);
+    }
+
+    input[aria-invalid="true"],
+    select[aria-invalid="true"] {
+      border-color: var(--error);
+      box-shadow: 0 0 0 4px rgba(164, 63, 54, 0.10);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.65fr 0.75fr;
+      gap: 16px;
+    }
+
+    .hint,
+    .error-message {
+      display: block;
+      margin-top: 7px;
+      font-size: 0.81rem;
+    }
+
+    .hint { color: var(--muted); }
+    .error-message { color: var(--error); min-height: 1em; }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    button {
+      min-height: 54px;
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .submit-button {
+      flex: 1;
+      padding: 13px 24px;
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(156, 79, 54, 0.25);
+    }
+
+    .submit-button:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-button:active { transform: translateY(0); }
+
+    .clear-button {
+      padding: 13px 18px;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .clear-button:hover {
+      color: var(--ink);
+      background: #f2ebe2;
+    }
+
+    .status {
+      display: none;
+      margin-top: 24px;
+      padding: 17px 18px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+    }
+
+    .status.success {
+      display: block;
+      border: 1px solid rgba(63, 107, 79, .25);
+      background: rgba(63, 107, 79, .09);
+      color: var(--success);
+    }
+
+    .status.error {
+      display: block;
+      border: 1px solid rgba(164, 63, 54, .25);
+      background: rgba(164, 63, 54, .08);
+      color: var(--error);
+    }
+
+    .footer-note {
+      margin: 22px 4px 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: min(100% - 20px, 760px);
+        margin: 16px auto;
+      }
+
+      .form-card { border-radius: 20px; }
+      .hero { padding: 34px 24px 30px; }
+      form { padding: 32px 24px 34px; }
+      .grid { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; }
+      .submit-button, .clear-button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="form-card" aria-labelledby="form-title">
+      <header class="hero">
+        <p class="eyebrow">Bake Shop Order</p>
+        <h1 id="form-title">ご注文フォーム</h1>
+        <p>商品のご予約・お取り置きを承ります。必要事項をご入力のうえ、送信してください。</p>
+      </header>
+
+      <form id="orderForm" action="#" novalidate onfocus="clearFormFeedback()">
+        <p class="required-note"><span>*</span> は必須項目です</p>
+
+        <div class="field">
+          <label for="name">お名前 <span class="required">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name"
+                 placeholder="例：山田 花子" required />
+          <span class="error-message" id="name-error"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">お電話番号 <span class="required">*</span></label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel"
+                 inputmode="tel" placeholder="例：090-1234-5678" required />
+          <span class="hint">ハイフンあり・なし、どちらでも入力できます。</span>
+          <span class="error-message" id="phone-error"></span>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="product">商品 <span class="required">*</span></label>
+            <select id="product" name="product" required>
+              <option value="">商品を選択してください</option>
+              <option value="Option 1">Option 1</option>
+            </select>
+            <span class="error-message" id="product-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="quantity">商品の数 <span class="required">*</span></label>
+            <select id="quantity" name="quantity" required>
+              <option value="">選択</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+            <span class="error-message" id="quantity-error"></span>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="pickupDate">ご来店日時 <span class="required">*</span></label>
+            <input id="pickupDate" name="pickupDate" type="date" required />
+            <span class="error-message" id="pickupDate-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="pickupTime">ご来店時間予定 <span class="required">*</span></label>
+            <input id="pickupTime" name="pickupTime" type="time" required />
+            <span class="error-message" id="pickupTime-error"></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="submit-button" id="submitButton" type="button" onclick="submitForm({
+              name: document.getElementById('name').value,
+              phone: document.getElementById('phone').value,
+              product: document.getElementById('product').value,
+              quantity: document.getElementById('quantity').value,
+              pickupDate: document.getElementById('pickupDate').value,
+              pickupTime: document.getElementById('pickupTime').value
+            })">注文内容を送信する</button>
+          <button class="clear-button" id="resetButton" type="reset">入力をクリア</button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <p class="footer-note">このフォームはGoogleフォームへ直接送信する構成です。</p>
+  </main>
+  <script src="order-form-submit.js"></script>
+</body>
+</html>
+
+
+<!-- 
+
+aws s3 ls --profile toucabakeshop
+
+aws s3 cp s3://toucabakeshop ~/Documents/htdocs/toucabakeshop/ --recursive --profile toucabakeshop
+
+aws cloudfront list-distributions --profile toucabakeshop
+   d3douuadicwlv6.cloudfront.net
+aws cloudfront create-invalidation --distribution-id E240136M9AH5KM --paths "/*" --profile toucabakeshop
+  -->
